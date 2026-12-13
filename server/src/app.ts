@@ -7,6 +7,7 @@ import { HTTPSTATUS } from './config/http.config.js'
 import { asyncHandler } from './middlewares/asyncHandler.middleware.js'
 import { ServiceUnavailableException } from './utils/appError.js'
 import { errorHandler } from './middlewares/errorHandler.middleware.js'
+import eventRoutes from './modules/events/events.routes.js'
 
 
 export function createApp () {
@@ -31,6 +32,7 @@ export function createApp () {
     })
     )
 
+    app.use('/api/events', eventRoutes)
     app.use(errorHandler);
     return app;
 }
