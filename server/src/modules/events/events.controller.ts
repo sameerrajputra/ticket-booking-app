@@ -10,7 +10,7 @@ export const getEventsController = asyncHandler (
         const { events } = await listEventsService()
         return res.status(HTTPSTATUS.OK).json({
             message: "Events fetched successfully",
-            events
+            data: events
         })
     }
 )
@@ -21,7 +21,7 @@ export const getEventByIdController = asyncHandler (
         const event = await getEventByIdService(eventId)
         return res.status(HTTPSTATUS.OK).json({
             message: "Event fetched successfully",
-            event
+            data: event
         })
     }
 )
@@ -32,7 +32,7 @@ export const getEventTicketsController = asyncHandler (
         const event = await getEventTicketsService(eventId)
         return res.status(HTTPSTATUS.OK).json({
             message: "Tickets fetched successfully",
-            event
+            data: event
         })
     }
 )

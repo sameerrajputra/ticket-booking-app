@@ -1,4 +1,4 @@
-import { ErrorRequestHandler, Response } from "express";
+import { ErrorRequestHandler, RequestHandler, Response } from "express";
 import { HTTPSTATUS } from "../config/http.config.js";
 import { AppError } from "../utils/appError.js";
 import { z, ZodError } from "zod";
@@ -45,4 +45,11 @@ export const errorHandler: ErrorRequestHandler = (
     message: "Internal Server Error",
     error: error?.message || "Unknow error occurred",
   });
+};
+
+export const notFoundHandler: RequestHandler = (_req, res) => {
+  res.status(HTTPSTATUS.NOT_FOUND).json({ 
+    message: "Route not found",
+    errorCode: "NOT_FOUND"
+   });
 };

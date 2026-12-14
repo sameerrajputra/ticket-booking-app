@@ -6,8 +6,9 @@ import { pool } from './database/pool.js'
 import { HTTPSTATUS } from './config/http.config.js'
 import { asyncHandler } from './middlewares/asyncHandler.middleware.js'
 import { ServiceUnavailableException } from './utils/appError.js'
-import { errorHandler } from './middlewares/errorHandler.middleware.js'
+import { errorHandler, notFoundHandler } from './middlewares/errorHandler.middleware.js'
 import eventRoutes from './modules/events/events.routes.js'
+import bookingRoutes from './modules/bookings/bookings.routes.js'
 
 
 export function createApp () {
@@ -33,6 +34,8 @@ export function createApp () {
     )
 
     app.use('/api/events', eventRoutes)
+    app.use('/api', bookingRoutes)
+    app.use(notFoundHandler);
     app.use(errorHandler);
     return app;
 }

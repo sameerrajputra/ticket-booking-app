@@ -18,6 +18,11 @@ export const ErrorCodeEnum = {
     // System Errors
     INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
     SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
+
+    //Booking Erros
+    IDEMPOTENCY_KEY_REUSED: "IDEMPOTENCY_KEY_REUSED",
+    BOOKING_IN_PROGRESS: "BOOKING_IN_PROGRESS",
+    INSUFFICIENT_INVENTORY: "INSUFFICIENT_INVENTORY"
   } as const;
   
   export type ErrorCodeEnumType = keyof typeof ErrorCodeEnum;
