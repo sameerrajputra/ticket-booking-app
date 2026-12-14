@@ -6,6 +6,6 @@ const bookingRoutes = Router()
 
 bookingRoutes.post('/events/:eventId/bookings', requireMockUser, createBookingController)
 
-bookingRoutes.get('/bookings/:bookingId', getBookingForUserController)
+bookingRoutes.get('/bookings/:bookingId', requireMockUser, getBookingForUserController)
 
 export default bookingRoutes
