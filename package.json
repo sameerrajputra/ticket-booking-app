@@ -1,0 +1,22 @@
+{
+    "name": "concert-ticket-booking",
+    "private": true,
+    "description": "Convenience scripts for the whole project. server/ and client/ remain independent npm projects with their own lockfiles.",
+    "engines": {
+      "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    },
+    "scripts": {
+      "setup": "npm install && node scripts/ensure-env.mjs && npm --prefix server install && npm --prefix client install && npm run db:up && npm run db:migrate && npm run db:seed",
+      "dev": "concurrently --names api,web --prefix-colors blue,magenta --kill-others-on-fail \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+      "lint": "npm --prefix client run lint",
+      "build": "npm --prefix server run build && npm --prefix client run build",
+      "db:up": "docker compose up -d --wait",
+      "db:down": "docker compose down",
+      "db:migrate": "npm --prefix server run db:migrate",
+      "db:seed": "npm --prefix server run db:seed"
+    },
+    "devDependencies": {
+      "concurrently": "10.1.0"
+    }
+  }
+  
