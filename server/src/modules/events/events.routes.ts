@@ -1,11 +1,10 @@
 import { Router } from "express";
-import { getEventByIdController, getEventsController } from "./events.controller.js";
-import { getEventTicketsService } from "./events.service.js";
+import { getEventByIdController, getEventsController, getEventTicketsController } from "./events.controller.js";
 
 const eventRoutes = Router()
 
 eventRoutes.get('/', getEventsController)
-eventRoutes.get('/:id', getEventByIdController)
-eventRoutes.get('/:eventId/tickets', getEventTicketsService)
+eventRoutes.get('/:eventId', getEventByIdController)
+eventRoutes.get('/:eventId/tickets', getEventTicketsController)
 
 export default eventRoutes

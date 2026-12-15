@@ -3,7 +3,7 @@ import { asyncHandler } from "../../middlewares/asyncHandler.middleware.js";
 import { getUserId, userId } from "../../middlewares/mockUser.middleware.js";
 import { refactoredItems, CreateBookingBody, parseIdempotencyKey, hashBookingRequest, bookingIdSchema } from "./bookings.validation.js";
 import { eventIdSchema } from "../events/event.validation.js";
-import { createBookingService, getBookingForUserService } from "./bookings.service.js";
+import { createBookingService, getBookingForUserService, listUserBookingsService } from "./bookings.service.js";
 import { HTTPSTATUS } from "../../config/http.config.js";
 
 
@@ -43,6 +43,19 @@ export const getBookingForUserController = asyncHandler(
         return res.status(HTTPSTATUS.OK).json({
             message: 'Booking fetched successfully.',
             data: bookingData
+        })
+    }
+)
+
+export const listUserBookingsController = asyncHandler(
+    async (req: Request, res: Response) => {
+        const userId = getUserId(res.locals)
+        const eventId = eventIdSchema.parse(req.params.eventId)
+
+        const bookings = await listUserBookingsService(eventId, userId)
+        return res.status(HTTPSTATUS.OK).json({
+            message: 'Booking fetched successfully.',
+            data: bookings
         })
     }
 )

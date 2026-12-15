@@ -221,8 +221,47 @@ const throwInsufficientInventory = async (client: DbClient, tier: TierRow, reque
     )
 }
 
+// Get booking by booking id
 export async function getBookingForUserService(bookingId: string, userId: string): Promise<BookingDto> {
     const booking = await findBookingById(bookingId);
     if (!booking || booking.userId !== userId) throw new NotFoundException('Booking not found');
     return toBookingDto(booking);
 }
+
+// List all user bookings
+export async function listUserBookingsService(eventId: string, userId: string): Promise<BookingDto[]> {
+    const event = await pool.query('SELECT 1 FROM events WHERE id = $1', [eventId]);
+    if (event.rowCount === 0) throw new NotFoundException('Event not found');
+  
+    const { rows } = await pool.query<Omit<BookingDto, 'currency'>>(
+      `SELECT b.id,
+              b.event_id           AS "eventId",
+              b.status,
+              b.total_amount_cents AS "totalAmountCents",
+              b.failure_reason     AS "failureReason",
+              b.expires_at         AS "expiresAt",
+              b.created_at         AS "createdAt",
+              b.updated_at         AS "updatedAt",
+              coalesce(
+                json_agg(
+                  json_build_object(
+                    'tierId',         bi.ticket_tier_id,
+                    'tierCode',       t.code,
+                    'tierName',       t.name,
+                    'quantity',       bi.quantity,
+                    'unitPriceCents', bi.unit_price_cents,
+                    'subtotalCents',  bi.quantity * bi.unit_price_cents
+                  ) ORDER BY t.sort_order
+                ) FILTER (WHERE bi.id IS NOT NULL),
+                '[]'
+              ) AS items
+         FROM bookings b
+         LEFT JOIN booking_items bi ON bi.booking_id = b.id
+         LEFT JOIN ticket_tiers t   ON t.id = bi.ticket_tier_id
+        WHERE b.event_id = $1 AND b.user_id = $2
+        GROUP BY b.id
+        ORDER BY b.created_at DESC, b.id DESC -- id: deterministic order on equal timestamps`,
+      [eventId, userId],
+    );
+    return rows.map((row) => ({ ...row, currency: 'USD' }));
+  }
